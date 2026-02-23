@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Header from "./_components/Header";
+import { ReloadProvider } from "./_contexts/ReloadContext";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,7 +29,10 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <ReloadProvider>
+          <Header />
+          {children}
+        </ReloadProvider>
       </body>
     </html>
   );
